@@ -1,0 +1,42 @@
+/* Import Tailwind (Tailwind CSS v4 syntax) */
+@import "tailwindcss";
+
+/* 🎨 Tema warna kustom */
+@theme {
+  --color-primary: oklch(68.5% 0.169 237.323);
+  --color-secondary: oklch(72.3% 0.219 149.579);
+  --color-dark: oklch(37.2% 0.044 257.287);
+}
+
+/* ⚙️ Base styles (global reset & font) */
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* 💡 Utilities kustom */
+@layer utilities {
+  /* Garis pada tombol hamburger */
+  .hamburger-line {
+    @apply w-[30px] h-[2px] my-2 block bg-dark transition duration-300 ease-in-out;
+  }
+
+  /* Efek saat tombol hamburger aktif */
+  .hamburger-active > span:nth-child(1) {
+    @apply rotate-45;
+  }
+
+  .hamburger-active > span:nth-child(2) {
+    @apply opacity-0;
+  }
+
+  .hamburger-active > span:nth-child(3) {
+    @apply -rotate-45;
+  }
+
+  /* Navbar jadi fixed ketika di-scroll */
+  .navbar-fixed {
+    @apply fixed top-0 left-0 w-full z-[9999] bg-white/40 backdrop-blur-lg shadow-md;
+  }
+}
